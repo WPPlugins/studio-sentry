@@ -1,0 +1,16 @@
+/* Studio Sentry › Studio Documents */
+.sentry-docs h1 .sentry-docs-type { font-size: 13px; font-weight: 500; color: #646970; background: #f0f0f1; border-radius: 999px; padding: 3px 10px; vertical-align: middle; margin-left: 8px; }
+.sentry-docs-lead { font-size: 14px; color: #50575e; max-width: 760px; }
+.sentry-docs-switches { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-bottom: 8px; }
+.sentry-docs-switch { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+.sentry-docs-opt { display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #f0f0f1; font-size: 13px; line-height: 1.5; }
+.sentry-docs-opt input { margin-top: 3px; }
+.sentry-docs-sub { padding-left: 26px; border-top: 0; padding-top: 0; color: #50575e; }
+.sentry-docs-pdf { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: -4px 0 8px 26px; font-size: 13px; color: #50575e; }
+.sentry-docs-rows input[type=text] { width: 100%; }
+.sentry-docs-rows .sentry-docs-price { max-width: 110px; }
+.sentry-docs-rows td { vertical-align: middle; }
+.sentry-docs-rows .sentry-docs-row-del { font-size: 20px; color: #b32d2e; text-decoration: none; }
+.sentry-docs-actions { display: flex; gap: 10px; align-items: center; margin: 16px 0 24px; }
+.sentry-docs-add { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.sentry-docs-text { max-width: 520px; max-height: 240px; overflow: auto; background: #f6f7f7; border-radius: 6px; padding: 10px 12px; margin-top: 6px; font-size: 12px; }

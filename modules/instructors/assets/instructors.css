@@ -1,0 +1,18 @@
+/* [sentry_instructors] (Studio Sentry 1.18.0). Colours follow the site's brand where the theme sets them. */
+.sentry-instr-grid { display:grid; grid-template-columns:repeat(var(--sentry-instr-cols, 3), minmax(0, 1fr)); gap:24px; margin:24px 0; }
+@media (max-width: 900px) { .sentry-instr-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .sentry-instr-grid { grid-template-columns:1fr; } }
+.sentry-instr-card { background:#fff; border:1px solid #eee; border-radius:14px; box-shadow:0 1px 4px rgba(0,0,0,.06); padding:24px; text-align:center; display:flex; flex-direction:column; align-items:center; }
+.sentry-instr-photo { width:140px; height:140px; border-radius:50%; object-fit:cover; margin:0 0 16px; }
+.sentry-instr-photo.is-initials { display:flex; align-items:center; justify-content:center; background:var(--wp--preset--color--surface, #F3F0FA); color:var(--wp--preset--color--primary, #7C3AED); font-size:2.4rem; font-weight:700; }
+.sentry-instr-body { width:100%; }
+.sentry-instr-name { margin:0; font-size:1.25rem; line-height:1.3; }
+.sentry-instr-role { margin:4px 0 0; font-size:.8rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--wp--preset--color--accent, #DB2777); }
+.sentry-instr-classes { margin:12px 0 0; font-size:.9rem; color:#444; }
+.sentry-instr-classes span { font-weight:700; }
+.sentry-instr-exp { margin:12px 0 0; font-size:.95rem; line-height:1.7; color:#555; text-align:left; }
+.sentry-instr-exp p { margin:0 0 .8em; }
+.sentry-instr-contact { margin:14px 0 0; display:flex; flex-direction:column; gap:4px; font-size:.9rem; }
+.sentry-instr-contact a { color:var(--wp--preset--color--primary, #7C3AED); text-decoration:none; word-break:break-word; }
+.sentry-instr-contact a:hover { text-decoration:underline; }
+.sentry-instr-off { padding:12px 16px; background:#FFF8E1; border-left:4px solid #F0B000; }

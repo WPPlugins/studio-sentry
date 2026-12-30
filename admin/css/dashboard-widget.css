@@ -1,0 +1,116 @@
+/* Studio Sentry: the At a Glance dashboard widget (2.4.1: moved from an inline <style> block). */
+/* from includes/class-sentry-dashboard-widget.php */
+    #sentry_studio_at_a_glance .inside { padding: 0 !important; }
+    .sentry-glance {
+        font-family: 'Lexend', -apple-system, sans-serif;
+        background: #fff;
+    }
+    .sentry-glance-mode {
+        padding: 10px 16px;
+        border-bottom: 1px solid #e0e0e0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.85rem;
+    }
+    .sentry-glance-mode-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+        flex-shrink: 0;
+    }
+    /* 2.4.6: the widget sits in a dashboard column (often about 400px), so the stats wrap to the
+       widget's own width rather than the screen's. Divider lines are box-shadows clipped by the grid,
+       so they stay right however many stats fit on a row. */
+    .sentry-glance-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+        gap: 0;
+        overflow: hidden;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    .sentry-glance-stat {
+        padding: 14px 8px;
+        text-align: center;
+        min-width: 0;
+        box-shadow: 1px 0 0 #e0e0e0, 0 1px 0 #e0e0e0;
+    }
+    .sentry-glance-stat .num {
+        font-size: 1.8rem;
+        font-weight: 700;
+        line-height: 1;
+        margin-bottom: 4px;
+    }
+    .sentry-glance-stat .label {
+        font-size: 0.75rem;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        overflow-wrap: break-word;
+        hyphens: auto;
+    }
+    .sentry-glance-section {
+        padding: 14px 16px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    .sentry-glance-section:last-child { border-bottom: none; }
+    .sentry-glance-section h4 {
+        margin: 0 0 10px;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #888;
+        font-weight: 600;
+    }
+    .sentry-glance-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 5px 0;
+        font-size: 0.85rem;
+    }
+    .sentry-glance-row + .sentry-glance-row { border-top: 1px solid #f0f0f0; }
+    .sentry-glance-badge {
+        display: inline-block;
+        font-size: 0.7rem;
+        padding: 2px 8px;
+        border-radius: 3px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+    .sentry-glance-empty {
+        color: #aaa;
+        font-style: italic;
+        font-size: 0.85rem;
+    }
+    .sentry-glance-links {
+        padding: 14px 16px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .sentry-glance-links a {
+        display: inline-block;
+        padding: 7px 16px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-decoration: none;
+        line-height: 1.4;
+        border: 1.5px solid #7C3AED;
+        color: #7C3AED;
+        background: #fff;
+        transition: background .15s, color .15s;
+    }
+    .sentry-glance-links a:hover, .sentry-glance-links a:focus { background: #7C3AED; color: #fff; box-shadow: none; }
+    .sentry-glance-links a.is-primary { background: #7C3AED; color: #fff; }
+    .sentry-glance-links a.is-primary:hover { background: #6D28D9; border-color: #6D28D9; }
+    .sentry-glance-links a.is-alert { border-color: #C62828; color: #C62828; }
+    .sentry-glance-links a.is-alert:hover { background: #C62828; color: #fff; }
+    .sentry-glance-problem { background: #FFF5F5; border-left: 4px solid #C62828; }
+    .sentry-glance-problem h4 { color: #C62828; }
+    .sentry-glance-problem .sentry-glance-row { align-items: flex-start; gap: 12px; }
+    .sentry-glance-problem .why { display: block; color: #888; font-size: 0.78rem; margin-top: 2px; }
+    .sentry-glance-problem .when { color: #888; white-space: nowrap; font-size: 0.8rem; }
+    .sentry-glance-problem p.note { margin: 8px 0 0; font-size: 0.8rem; color: #666; }

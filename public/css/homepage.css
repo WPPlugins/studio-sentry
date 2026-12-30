@@ -1,0 +1,102 @@
+/* [sentry_homepage] — slideshow, contact strip, photo tiles, spots.
+   Carried over from Center Stage theme 1.3.0 (main.css). Colours and fonts follow the active
+   theme's palette (Studio Sentry theme presets), with fallbacks for other themes. */
+.shp{
+  --shp-accent:var(--wp--preset--color--primary,#7C3AED);
+  --shp-accent-hover:var(--wp--preset--color--primary-dark,#6D28D9);
+  --shp-gold:var(--wp--preset--color--accent,#A78BFA);
+  --shp-ink:var(--wp--preset--color--text,#1A1A2E);
+  --shp-dark:var(--wp--preset--color--text-muted,#555);
+  --shp-tint:var(--wp--preset--color--surface,#F9FAFB);
+  --shp-line:var(--wp--preset--color--border,#E5E7EB);
+  --shp-heading-font:var(--wp--preset--font-family--lexend,inherit);
+  max-width:none;color:var(--shp-ink)  /* .alignfull: block themes pull it out of any root padding */
+}
+/* 2.5.1: Studio Sentry theme 2.x has no front page template, so the homepage sits in its ordinary page templates,
+   which hold content to 1180px. Let it fill the screen there. The top gap goes only when no page title is above it. */
+main.site-main:has(> .wp-block-post-content > .shp){padding-left:0;padding-right:0}
+main.site-main:has(> .wp-block-post-content:first-child > .shp){padding-top:0!important;padding-bottom:0!important}  /* over the template's inline padding */
+main.site-main.wp-block-group > .wp-block-post-content.entry-content:has(> .shp){max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0;padding-right:0}
+.shp *,.shp *::before,.shp *::after{box-sizing:border-box}
+.shp h2,.shp h3{font-family:var(--shp-heading-font);color:var(--shp-ink);margin-top:0}
+.shp-container{max-width:1280px;margin:0 auto;padding:0 1.25rem}
+
+/* Buttons */
+.shp-btn{display:inline-block;padding:10px 40px;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;line-height:1.3rem;text-decoration:none;border:1.5px solid var(--shp-accent);cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+.shp-btn-primary{background:var(--shp-accent);color:#fff}
+.shp-btn-primary:hover,.shp-btn-primary:focus{background:var(--shp-accent-hover);border-color:var(--shp-accent-hover);color:#fff}
+.shp-btn-outline{background:transparent;color:var(--shp-accent)}
+.shp-btn-outline:hover,.shp-btn-outline:focus{background:var(--shp-accent);color:#fff}
+
+/* Sections */
+.shp-eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--shp-accent);margin-bottom:.4rem}
+.shp-sec{padding:3.5rem 0}
+.shp-sec h2{font-weight:300;font-size:2rem;line-height:1.2;margin-bottom:.4rem}
+.shp-sec h2 strong,.shp-contact-strip h3 strong{font-weight:700}
+.shp-lead{color:var(--shp-dark);font-size:1rem;max-width:52ch;margin:0 0 1.4rem}
+.shp-sec-white{background:#fff}.shp-sec-tint{background:var(--shp-tint)}
+.shp-two{display:grid;gap:2rem;align-items:center}
+@media(min-width:900px){.shp-two{grid-template-columns:1fr 1fr;gap:3.5rem}.shp-two.shp-flip>.shp-media{order:2}}
+.shp-media img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 16px 40px rgba(26,26,46,.12)}
+.shp-sec-cta{margin:1.2rem 0 0}
+.shp-sec .shp-container > .shp-sec-cta{text-align:center;margin-top:1.8rem}
+.shp-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+
+/* Slideshow */
+.shp-hero{position:relative;overflow:hidden;background:#fff;height:62vh;min-height:340px;max-height:560px}
+.shp-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.shp-slide.is-active{opacity:1;pointer-events:auto;z-index:1}
+.shp-slide-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1);transition:transform 26s linear;background-image:var(--mobile)}
+.shp-slide.is-active .shp-slide-bg{transform:scale(1.06)}
+.shp-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(255,255,255,.45),rgba(255,255,255,0) 30%);pointer-events:none}
+@media(min-width:768px){
+  .shp-hero{height:calc(100svh - 110px);min-height:560px;max-height:none}
+  .shp-slide-bg{background-image:var(--desktop)}
+}
+@media(min-width:1024px){.shp-hero{height:82vh;min-height:600px}}
+.shp-hero-cta{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);z-index:5;text-align:center}
+.shp-hero-cta .shp-btn{box-shadow:0 10px 26px -8px rgba(0,0,0,.45)}
+@media(max-width:767px){.shp-hero-cta{bottom:48px}}
+.shp-dots{position:absolute;left:50%;transform:translateX(-50%);bottom:.9rem;z-index:3;display:flex;gap:.5rem}
+@media(min-width:768px){.shp-dots{bottom:1.2rem}}
+.shp-dots button{width:38px;height:4px;border:0;border-radius:2px;background:rgba(26,26,46,.25);cursor:pointer;overflow:hidden;position:relative;padding:0}
+.shp-dots button span{position:absolute;inset:0;background:var(--shp-accent);transform:scaleX(0);transform-origin:left}
+.shp-dots button.is-active span{animation:shp-fill var(--shp-slide-ms,25s) linear forwards}
+@keyframes shp-fill{to{transform:scaleX(1)}}
+.shp-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(26,26,46,.25);background:rgba(255,255,255,.7);backdrop-filter:blur(6px);color:var(--shp-ink);font-size:1.3rem;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
+.shp-arrow:hover{background:var(--shp-accent);color:#fff;border-color:var(--shp-accent)}
+.shp-prev{left:1rem}.shp-next{right:1rem}
+@media(min-width:1024px){.shp-arrow{display:flex}}
+@media(prefers-reduced-motion:reduce){.shp-slide-bg{transition:none}.shp-slide.is-active .shp-slide-bg{transform:none}}
+
+/* Contact strip (overlaps the bottom of the slideshow when there is one) */
+.shp-contact-strip{position:relative;z-index:4;margin:1.5rem auto;width:calc(100% - 32px);max-width:1080px;background:rgba(255,255,255,.94);border-radius:10px;box-shadow:0 16px 50px rgba(26,26,46,.14);padding:.9rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;text-align:center}
+.shp-contact-strip--over{margin-top:-2.2rem;margin-bottom:0}
+.shp-contact-strip h3{font-weight:300;font-size:1.15rem;margin:0}
+.shp-contact-strip p{margin:0;font-size:.85rem;line-height:1.35;color:var(--shp-dark);display:flex;align-items:center;justify-content:center;text-align:left}
+@media(min-width:768px){.shp-contact-strip p{justify-content:flex-start}}
+.shp-contact-strip p a{color:var(--shp-dark);text-decoration:none}.shp-contact-strip p a:hover{color:var(--shp-accent)}
+.shp-ico{color:var(--shp-accent);margin-right:.35rem;vertical-align:-3px;display:inline-flex}
+@media(min-width:768px){.shp-contact-strip{flex-direction:row;align-items:center;justify-content:space-between;text-align:left;padding:.9rem 1.6rem;width:80%}.shp-div{width:1px;height:34px;background:linear-gradient(to bottom,transparent,var(--shp-gold),transparent)}}
+
+/* Photo tiles */
+.shp-duo{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1.4rem}
+@media(min-width:768px){.shp-duo{grid-template-columns:repeat(2,1fr);gap:1.4rem}}
+.shp-duo-tile{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:12px;text-decoration:none;box-shadow:0 16px 40px rgba(26,26,46,.10)}
+.shp-duo-tile img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transition:transform .6s}
+.shp-duo-tile:hover img{transform:scale(1.04)}
+.shp-duo-tile:focus-visible{outline:3px solid var(--shp-gold);outline-offset:3px}
+.shp-duo-tile span{position:absolute;left:0;right:0;bottom:0;padding:1.1rem 1.3rem;color:#fff;font-size:1.05rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0))}
+.shp-duo-tile span i{font-style:normal;margin-left:.35rem}
+
+
+/* 1.22.1: slide dots are 24px tall to tap (the bar still looks 4px), and sit where they did */
+.shp-dots{bottom:calc(.9rem - 10px)}
+@media(min-width:768px){.shp-dots{bottom:calc(1.2rem - 10px)}}
+.shp-dots button{height:24px;background:transparent;overflow:visible}
+.shp-dots button::before{content:"";position:absolute;left:0;right:0;top:10px;height:4px;border-radius:2px;background:rgba(26,26,46,.25)}
+.shp-dots button span{inset:auto;left:0;right:0;top:10px;height:4px;border-radius:2px;overflow:hidden}
+.shp-dots button:focus-visible{outline:2px solid var(--shp-accent);outline-offset:2px}
+
+/* 2.3.4: a section with no photo: Classes With Room uses the full width. */
+.shp-wide .shp-spots-wrap{max-width:none}

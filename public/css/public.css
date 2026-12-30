@@ -1,0 +1,204 @@
+/* 1.10.6: hold the space while a screen (class list, schedule, registration form) is loading, so the
+   page below it does not jump when it appears. Removed as soon as the screen replaces "Loading...". */
+.sentry-app-mount:has(> .sentry-app-loading) { min-height: 100vh; }
+
+/* ═══════════════════════════════════════════
+   CS Class Scheduler — Public Styles
+   ═══════════════════════════════════════════ */
+
+#sentry-register-app {
+    font-family: 'Lexend', 'Helvetica Neue', sans-serif;
+    color: #2D2D2D;
+    -webkit-font-smoothing: antialiased;
+}
+
+#sentry-register-app *, #sentry-register-app *::before, #sentry-register-app *::after {
+    box-sizing: border-box;
+}
+
+#sentry-register-app input:focus,
+#sentry-register-app select:focus {
+    border-color: var(--wp--preset--color--primary, #7C3AED) !important;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(181,0,107,0.1);
+}
+
+#sentry-register-app button:hover {
+    opacity: 0.9;
+}
+
+.sentry-form-wrap {
+    max-width: none;
+    margin: 0 auto;
+    padding: 24px 0 40px;
+}
+
+.sentry-step-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 32px 28px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.sentry-step-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.sentry-field-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.sentry-field-grid-3 {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 16px;
+}
+
+.sentry-review-grid {
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+}
+
+.sentry-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.sentry-class-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sentry-class-schedule {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+/* Scrollbar */
+#sentry-register-app ::-webkit-scrollbar { width: 6px; }
+#sentry-register-app ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+
+/* ─── Mobile responsive ──────────────────── */
+@media (max-width: 600px) {
+    .sentry-step-card {
+        padding: 20px 16px !important;
+    }
+    .sentry-field-grid-2 {
+        grid-template-columns: 1fr !important;
+    }
+    .sentry-field-grid-3 {
+        grid-template-columns: 1fr !important;
+    }
+    .sentry-review-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .sentry-filter-bar {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+    .sentry-class-card-top {
+        flex-wrap: wrap;
+    }
+    .sentry-class-schedule {
+        text-align: left !important;
+        margin-top: 4px;
+    }
+    .sentry-step-nav {
+        flex-direction: column-reverse;
+        gap: 10px;
+    }
+    .sentry-step-nav button {
+        width: 100%;
+    }
+}
+
+/* ── Classes list layout (1.10.9): [sentry_classes layout="list"], styled like the site's newer pages ── */
+.sentry-lc-filters { background:#fff; border:1px solid #E5E7EB; border-radius:12px; box-shadow:0 16px 40px rgba(51,51,51,.08); padding:18px 22px 20px; margin:0 0 28px; }
+.sentry-lc-filters-h { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin:0 0 12px; }
+.sentry-lc-filters-eyebrow { font-size:.75rem; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--wp--preset--color--primary,#7C3AED); }
+.sentry-lc-count { font-size:.8rem; color:#666; }
+.sentry-class-list { display:flex; flex-direction:column; gap:22px; }
+.sentry-lc { position:relative; display:grid; grid-template-columns:1fr; background:#fff; border:1px solid #E5E7EB; border-radius:12px; overflow:hidden; box-shadow:0 16px 40px rgba(51,51,51,.08); transition:box-shadow .25s, transform .25s; }
+.sentry-lc::before { content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--sentry-lc-accent,#7C3AED); }
+.sentry-lc:hover { box-shadow:0 20px 48px rgba(51,51,51,.13); transform:translateY(-2px); }
+.sentry-lc-main { padding:26px 28px 22px 32px; min-width:0; }
+.sentry-lc-eyebrow { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:.75rem; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:#666; margin:0 0 6px; }
+.sentry-lc-style { color:var(--sentry-lc-text,#7C3AED); }
+.sentry-lc-dot { width:4px; height:4px; border-radius:50%; background:var(--wp--preset--color--accent,#A78BFA); display:inline-block; }
+.sentry-lc-titlerow { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 10px; }
+.sentry-lc .sentry-lc-title { font-family:inherit; font-weight:200; font-size:1.75rem; line-height:1.15; color:var(--wp--preset--color--text,#333); margin:0; letter-spacing:0; text-transform:none; }
+.sentry-lc .sentry-lc-title strong { font-weight:700; }
+.sentry-lc-teacher { margin:2px 0 8px; font-size:.9rem; color:#555; }   /* 1.18.0 Instructors */
+.sentry-lc-teacher strong { color:#333; }
+.sentry-lc-desc { font-size:.95rem; line-height:1.7; color:#555; margin:0; max-width:68ch; }
+.sentry-lc-side { background:var(--wp--preset--color--surface,#F9FAFB); border-top:1px solid #E5E7EB; padding:20px 28px 24px 32px; display:flex; flex-direction:column; gap:12px; }
+.sentry-lc-side-h { font-size:.75rem; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--wp--preset--color--primary,#7C3AED); }
+.sentry-lc-sessions { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+.sentry-lc-sessions li { display:grid; grid-template-columns:1fr auto; grid-template-areas:"day spots" "time spots"; align-items:center; gap:1px 10px; font-size:.92rem; color:var(--wp--preset--color--text,#333); padding:0 0 8px; border-bottom:1px dashed #E5E7EB; }
+.sentry-lc-sessions li:last-child { border-bottom:0; padding-bottom:0; }
+.sentry-lc-day { grid-area:day; font-weight:700; }
+.sentry-lc-time { grid-area:time; color:#555; font-size:.88rem; }
+.sentry-lc-spots { grid-area:spots; justify-self:end; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:3px 9px; border-radius:20px; background:#E8F5E9; color:#2E7D32; white-space:nowrap; }
+.sentry-lc-spots.is-low { background:#FFF3E0; color:#B23C00; }
+.sentry-lc-spots.is-full { background:#FFEBEE; color:#C62828; }
+.sentry-lc-action { margin-top:auto; padding-top:4px; display:flex; flex-direction:column; gap:6px; }
+.sentry-lc-btn { display:block; text-align:center; padding:11px 24px; font-size:.78rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; border-radius:5px; text-decoration:none; border:1.5px solid var(--wp--preset--color--primary,#7C3AED); background:var(--wp--preset--color--primary,#7C3AED); color:#fff; transition:background .25s, color .25s, border-color .25s; }
+.sentry-lc-btn:hover, .sentry-lc-btn:focus-visible { background:var(--wp--preset--color--primary-dark,#6D28D9); border-color:var(--wp--preset--color--primary-dark,#6D28D9); color:#fff; }
+.sentry-lc-btn.is-wl { transition:filter .25s, box-shadow .25s; }
+.sentry-lc-btn.is-wl:hover, .sentry-lc-btn.is-wl:focus-visible { filter:brightness(.88); box-shadow:0 6px 16px rgba(51,51,51,.18); }
+.sentry-lc-btn:focus-visible { outline:3px solid var(--wp--preset--color--accent,#A78BFA); outline-offset:2px; }
+.sentry-lc-note { font-size:.82rem; color:#666; line-height:1.5; text-align:center; }
+.sentry-lc-note a { color:var(--wp--preset--color--primary,#7C3AED); font-weight:600; text-decoration:none; white-space:nowrap; }
+.sentry-lc.is-full::before { background:repeating-linear-gradient(180deg, var(--sentry-lc-accent,#7C3AED) 0 8px, transparent 8px 14px); }
+@media (min-width: 900px) {
+  .sentry-lc { grid-template-columns:minmax(0,1fr) 320px; }
+  .sentry-lc-side { border-top:0; border-left:1px solid #E5E7EB; padding:26px 26px 24px; }
+}
+@media (max-width: 600px) {
+  .sentry-lc-main { padding:22px 20px 18px 24px; }
+  .sentry-lc-side { padding:18px 20px 20px 24px; }
+  .sentry-lc .sentry-lc-title { font-size:1.5rem; }
+  .sentry-lc-filters { padding:16px 16px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .sentry-lc, .sentry-lc:hover { transition:none; transform:none; } }
+
+/* Sort menu and group headings (1.10.10) */
+.sentry-sort-label { font-size:13px; font-weight:600; color:#666; }
+.sentry-sort-select { padding:6px 30px 6px 10px; border:1px solid #ddd; border-radius:6px; font-size:14px; font-family:inherit; color:#333; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236B7280'/%3E%3C/svg%3E") no-repeat right 10px center; -webkit-appearance:none; appearance:none; cursor:pointer; }
+.sentry-sort-select:focus-visible { outline:3px solid var(--wp--preset--color--accent,#A78BFA); outline-offset:1px; }
+.sentry-lc-group { display:flex; align-items:center; gap:12px; margin:14px 0 -4px; font-family:inherit; font-size:.75rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--wp--preset--color--text,#333); }
+.sentry-lc-group::before { content:""; width:22px; height:3px; border-radius:2px; background:var(--sentry-lc-accent,var(--wp--preset--color--primary,#7C3AED)); }
+.sentry-lc-group::after { content:""; flex:1; height:1px; background:#E5E7EB; }
+.sentry-class-list > .sentry-lc-group:first-child { margin-top:0; }
+@media (max-width: 600px) {
+  .sentry-ctls { margin-left:0 !important; width:100%; }
+  .sentry-ctl { flex:1 1 100%; }
+  .sentry-ctl { min-width:0; }
+  .sentry-ctl-sort { white-space:normal !important; }
+  .sentry-ctl-sort .sentry-sort-select { flex:1 1 0; min-width:0; max-width:100%; }
+}
+
+/* 1.22.1 phones: form fields at 16px so iPhones don't zoom the page when one is tapped */
+@media (max-width: 782px) {
+  .sentry-app-mount input:not([type=checkbox]):not([type=radio]),
+  .sentry-app-mount select,
+  .sentry-app-mount textarea,
+  .sentry-sort-select { font-size:16px !important; }
+}
+
+/* Class cards grid on smaller screens (2.4.1: moved from the class list script) */
+@media (max-width: 900px) { .sentry-classes-grid { grid-template-columns: 1fr 1fr !important; } }
+@media (max-width: 600px) { .sentry-classes-grid { grid-template-columns: 1fr !important; } }

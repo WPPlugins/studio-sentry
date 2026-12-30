@@ -1,0 +1,8 @@
+/* Lexend (SIL Open Font License 1.1, The Lexend Project Authors), bundled so the plugin makes no request to Google Fonts. */
+@font-face {
+  font-family: 'Lexend';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/Lexend-VariableFont_wght.woff2') format('woff2');
+}

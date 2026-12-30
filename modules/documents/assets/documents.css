@@ -1,0 +1,43 @@
+/* [sentry_document] (Studio Sentry 1.14.0): prices, policy text, release forms. Colours follow the theme's presets. */
+.sentry-doc { --sd-accent: var(--wp--preset--color--primary, #7C3AED); --sd-line: var(--wp--preset--color--border, #E5E7EB); --sd-soft: var(--wp--preset--color--surface, #FAF5FF); }
+.sentry-doc-off { background: #FFF8E1; border: 1px solid #F5D77F; border-radius: 8px; padding: 10px 14px; font-size: .9rem; }
+.sentry-doc-prices { width: 100%; border-collapse: separate; border-spacing: 0; margin: 0 0 1.75rem; border: 1px solid var(--sd-line); border-radius: 12px; overflow: hidden; }
+.sentry-doc-prices th, .sentry-doc-prices td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--sd-line); vertical-align: middle; }
+.sentry-doc-prices thead th { background: var(--sd-soft); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--sd-accent); }
+.sentry-doc-prices thead th:last-child { text-align: right; }
+.sentry-doc-prices tbody tr:last-child th, .sentry-doc-prices tbody tr:last-child td { border-bottom: 0; }
+.sentry-doc-prices tbody th { font-weight: 600; }
+.sentry-doc-prices tbody th span { display: block; font-weight: 400; font-size: .85rem; opacity: .75; }
+.sentry-doc-prices td { text-align: right; white-space: nowrap; }
+.sentry-doc-prices td strong { font-size: 1.15rem; }
+.sentry-doc-prices td span { font-size: .85rem; opacity: .75; }
+.sentry-doc-body > :first-child { margin-top: 0; }
+.sentry-doc-updated { font-size: .85rem; opacity: .7; margin-top: 2rem; }
+.sentry-doc-note { background: var(--sd-soft); border-radius: 10px; padding: 10px 14px; font-size: .92rem; }
+.sentry-doc-print { margin: 1.75rem 0; }
+.sentry-doc-sign-lines { display: none; }
+.sentry-doc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 22px; border-radius: 8px; border: 2px solid var(--sd-accent); background: var(--sd-accent); color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.sentry-doc-btn:hover { filter: brightness(.95); color: #fff; }
+.sentry-doc-btn--ghost { background: transparent; color: var(--sd-accent); }
+.sentry-doc-btn--ghost:hover { color: var(--sd-accent); background: var(--sd-soft); }
+.sentry-doc-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.sentry-doc-form { margin: 2rem 0; padding: 24px; border: 1px solid var(--sd-line); border-radius: 14px; background: var(--sd-soft); }
+.sentry-doc-form h3 { margin-top: 0; }
+.sentry-doc-grid { display: grid; gap: 0 18px; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .sentry-doc-grid { grid-template-columns: 1fr 1fr; } }
+.sentry-doc-form label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 4px; }
+.sentry-doc-form input:not([type=checkbox]) { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--sd-line); border-radius: 8px; font: inherit; background: #fff; }
+.sentry-doc-form .sentry-doc-sig { font-style: italic; font-size: 1.15rem; }
+.sentry-doc-agree label { display: flex; gap: 8px; align-items: flex-start; font-weight: 500; }
+.sentry-doc-form .sentry-doc-hp { position: absolute; left: -9999px; width: 1px; }
+.sentry-doc-msg { min-height: 1.4em; font-weight: 600; }
+.sentry-doc-msg.ok { color: #0F766E; }
+.sentry-doc-msg.err { color: #B4234C; }
+@media print {
+  body * { visibility: hidden; }
+  .sentry-doc, .sentry-doc * { visibility: visible; }
+  .sentry-doc { position: absolute; left: 0; top: 0; width: 100%; }
+  .sentry-doc-actions, .sentry-doc-form, .sentry-doc-note { display: none !important; }
+  .sentry-doc-sign-lines { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 28px; margin-top: 40px; }
+  .sentry-doc-sign-lines span { border-top: 1px solid #000; padding-top: 4px; font-size: 11px; }
+}

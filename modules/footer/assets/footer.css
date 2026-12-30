@@ -1,0 +1,57 @@
+/* Studio Sentry footer (1.9.0). Base look for themes that do not style .sentry-footer themselves.
+   Loaded early, so a theme's own .sentry-footer rules win. Colours fall back to the theme's
+   palette presets (Studio Sentry theme) when it has them. */
+.sentry-footer{background:var(--wp--preset--color--surface,#f4f4f5);color:var(--wp--preset--color--text,#333);padding:3rem 0 1.5rem}
+.sentry-footer .sentry-container{max-width:1280px;margin:0 auto;padding:0 1.25rem}
+.sentry-footer-grid{display:grid;gap:2rem;text-align:center}
+@media(min-width:768px){.sentry-footer .sentry-footer-grid.sentry-fcols{grid-template-columns:var(--sentry-fcols,1.4fr 1fr 1fr 1fr);text-align:left}}
+.sentry-footer h4,.sentry-footer .sentry-footer-h{font-size:.75rem;font-weight:700;line-height:1.2;text-transform:uppercase;letter-spacing:.12em;margin:0 0 .7rem}
+.sentry-footer ul{list-style:none;margin:0;padding:0}
+.sentry-footer li{font-size:.85rem;margin-bottom:.35rem}
+.sentry-footer li a{color:var(--wp--preset--color--text-muted,#555);text-decoration:none}
+.sentry-footer li a:hover{color:var(--wp--preset--color--primary,currentColor)}
+.sentry-footer-brand img{height:90px;width:auto;margin-bottom:.6rem}
+.sentry-footer-brand p,.sentry-footer-newsletter p,.sentry-footer-text p{font-size:.85rem;color:var(--wp--preset--color--text-muted,#555);max-width:32ch;margin:0 0 .8rem}
+@media(max-width:767px){.sentry-footer-brand p,.sentry-footer-newsletter p{margin-left:auto;margin-right:auto}}
+.sentry-footer .sentry-social{display:flex;gap:.5rem;justify-content:center}
+@media(min-width:768px){.sentry-footer .sentry-social{justify-content:flex-start}}
+/* Old look, only when the icon renderer (Sentry_Social, 1.13.0) is missing: its own look must win */
+.sentry-footer .sentry-social:not(.sentry-soc) a{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--wp--preset--color--border,#ddd);display:inline-flex;align-items:center;justify-content:center;color:var(--wp--preset--color--text,#333);text-decoration:none}
+.sentry-footer .sentry-social:not(.sentry-soc) a:hover{border-color:var(--wp--preset--color--accent,currentColor);color:var(--wp--preset--color--accent,currentColor)}
+.sentry-footer-bottom{border-top:1px solid var(--wp--preset--color--border,#e5e5e5);margin-top:2rem;padding-top:1rem;font-size:.75rem;color:var(--wp--preset--color--text-muted,#555);text-align:center}
+.sentry-footer-bottom a{color:inherit}
+.sentry-footer .sentry-footer-address{line-height:1.5}
+.sentry-footer .sentry-footer-phone{margin-top:.8rem;color:var(--wp--preset--color--text-muted,#555)}
+.sentry-footer-signup a{display:inline-block;font-weight:600;overflow-wrap:anywhere}
+/* Colours chosen in Studio Sentry › Pages › Footer (blank = the theme's colours) */
+.sentry-footer.sentry-f-has-text p,.sentry-footer.sentry-f-has-text li a,.sentry-footer.sentry-f-has-text li,.sentry-footer.sentry-f-has-text .sentry-footer-bottom,.sentry-footer.sentry-f-has-text .sentry-social:not(.sentry-soc) a{color:inherit}
+.sentry-footer.sentry-f-has-link li a,.sentry-footer.sentry-f-has-link .sentry-footer-bottom a{color:var(--sentry-f-link)}
+.sentry-footer.sentry-f-has-head h4,.sentry-footer.sentry-f-has-head .sentry-footer-h{color:var(--sentry-f-head)}
+/* Studio Sentry site template (pages using it only) */
+.sentry-site-template{margin:0}
+.sentry-st-head{padding:2.2rem 0 1.6rem;border-bottom:1px solid rgba(0,0,0,.07)}
+.sentry-st-wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+.sentry-st-title{margin:0;line-height:1.2}
+.sentry-st-content{padding-top:2rem;padding-bottom:3rem}
+.sentry-st-content img{max-width:100%;height:auto}
+/* 1.14.0: Contact column as one tidy list with icons, hours as a day and time table */
+.sentry-footer .sentry-fc-list{display:grid;gap:.65rem;margin:0 0 1rem}
+.sentry-footer .sentry-fc-item{display:flex;gap:.6rem;align-items:flex-start;margin:0;line-height:1.45;text-align:left}
+.sentry-footer .sentry-fc-ico{flex:none;margin-top:.15em;opacity:.7}
+@media(max-width:767px){.sentry-footer .sentry-fc-list{justify-content:center}.sentry-footer .sentry-fc-hours{margin-left:auto;margin-right:auto}}
+.sentry-footer .sentry-fc-hours{border-collapse:collapse;font-size:.85rem;line-height:1.5;margin:0}
+.sentry-footer .sentry-fc-hours caption{text-align:left;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7;padding:0 0 .35rem}
+.sentry-footer .sentry-fc-hours th{font-weight:600;text-align:left;padding:.1rem 1rem .1rem 0;white-space:nowrap;vertical-align:top}
+.sentry-footer .sentry-fc-hours td{padding:.1rem 0;text-align:left}
+/* 1.22.1 phones: the hours table centres under the contact list (the margin:0 above used to undo that),
+   the two link lists sit side by side so the footer is half as long, links get a bigger tap area,
+   and the copyright line is easier to read */
+@media(max-width:767px){
+.sentry-footer .sentry-fc-hours{margin-left:auto;margin-right:auto}
+.sentry-footer .sentry-footer-grid.sentry-fcols{grid-template-columns:1fr 1fr;column-gap:1rem}
+.sentry-footer .sentry-footer-grid.sentry-fcols>:not(.sentry-footer-links){grid-column:1/-1}
+.sentry-footer .sentry-footer-grid.sentry-fcols:not(:has(.sentry-footer-links~.sentry-footer-links))>.sentry-footer-links{grid-column:1/-1}
+.sentry-footer li{margin-bottom:0}
+.sentry-footer li a{display:inline-block;padding:.4rem 0}
+.sentry-footer-bottom{font-size:.8rem}
+}

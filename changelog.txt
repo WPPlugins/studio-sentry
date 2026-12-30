@@ -1,0 +1,119 @@
+Studio Sentry changelog, versions 2.5.1 and older. Newer versions are in readme.txt.
+
+= 2.5.1 =
+* Merging two records of the same student: when both were in the same class, their registrations become one and all their other classes move too. If anything cannot be moved, nothing is changed and the screen says why.
+* Homepage: fills the width of the screen on the Studio Sentry theme 2.x.
+* Class schedule on phones: the list of styles says "All Styles" for every kind of studio.
+
+= 2.5.0 =
+* Database: every table now starts with `sentry_` after the site's prefix, so it cannot meet another plugin's table. Existing sites are renamed once, with all their information.
+* Emails: names typed in the registration form are always shown as plain text.
+* Cookie notice: it names the services Allow turns on. Choosing No thanks after Allow stops them at once and deletes their cookies, and every page has a Cookie settings link.
+* Payments: a Disconnect button. With payments off, the site no longer asks the service for the account status by itself. A payment link the studio sends again returns the family to their payment result.
+* Setup: asks before it changes the site title, the front page or web addresses, keeps menu places already in use, and a later run keeps the season dates unless Replace is ticked.
+* Newsletter column: script tags are removed from the sign-up code; forms and iframes stay.
+* Classes: "+ Add Session" opens the form again. A hidden class cannot be registered for from the website.
+* Privacy: the WordPress admin's email address is not used as the studio's public address.
+
+= 2.4.10 =
+* Payments: the page a family returns to from Stripe shows what the payment record says: paid, partly or fully refunded, being processed, not successful, not finished, or still being confirmed. It shows the date the payment was made, and the refund emails say whether a refund is full or partial.
+* Fonts: a header font address on a host other than Google Fonts is not loaded.
+* Readme: terms for Google Analytics and Meta Pixel; when Google Fonts is used.
+* Security: the Studio at a Glance widget shows only to administrators. Forms read only their named fields. Registration details passed to add-ons are sanitized. Payment messages are not read from the address.
+* Admin screens use one script file instead of inline handlers. The Turnstile script handle is prefixed.
+* The Pro card on the dashboard stays hidden after "Not now".
+
+= 2.4.9 =
+* Fonts: the header loads a Google Fonts address only while "Load fonts marked Google Fonts from Google on my website" is ticked in Pages > Brand. Turning it off stops it at once, including an address saved in the header earlier.
+* Payments: the page a family returns to from Stripe checks a nonce on the return link before reading it.
+
+= 2.4.8 =
+* Registration: add-ons can check the form before it is saved, and the text-message box can be required for each parent of a student under 18 when an add-on asks for it (Studio Sentry Pro's attendance notices).
+
+= 2.4.7 =
+* Registration: when an add-on charges a card saved earlier, the confirmation shows what was charged, and if the bank declined it, says so before offering the payment button.
+
+= 2.4.6 =
+* Dashboard: the Studio at a Glance numbers wrap to fit the widget instead of running past its edge.
+
+= 2.4.5 =
+* Privacy: fonts from Google Fonts load on the website only after the studio allows it in Pages > Brand (off by default). Lora, Playfair Display and Oswald, the setup wizard's heading fonts, are now bundled with the plugin.
+* Database: the plugin records its database version only after checking that every table was created. If a table could not be created, it tries again and shows administrators which tables are missing and why.
+
+= 2.4.4 =
+* Privacy: Google Analytics and the Meta Pixel load only after a visitor chooses Allow in the cookie notice. With the cookie notice off they do not load at all (before, they loaded for every visitor).
+* Other plugins' filters and actions on the class, instructor, setup and homepage forms receive sanitized values.
+
+= 2.4.3 =
+* New filter for other plugins: sentry_email_recipients, to change who gets an email (for example, whether the second parent or guardian gets a copy).
+* New action for other plugins: sentry_pay_enrolled, after the site registers with the payments service.
+* New: Settings › Export, one file with the studio's Studio Sentry information (tables, settings and the files they use), to move the studio to another site. Also wp studio-sentry export.
+
+= 2.4.2 =
+* New actions for other plugins: sentry_registration_status_changed when a registration's status changes in the admin, and sentry_registrations_deleting before registrations are deleted.
+
+= 2.4.1 =
+* The Waitlisted and Cancelled registration emails are part of Studio Sentry, and every registration email uses the wording saved in Settings.
+* Studio Sentry no longer contains any of Studio Sentry Pro's features. Pro brings its own code (pre-registration, wait lists, the starter calendar, events and their database tables, homepage videos, the tuition plan choice on the registration form, the Recital and PDF to Page tabs, printing, exports) and adds it through Studio Sentry's actions and filters. Studio Sentry Pro 2.4.1 or later is needed with this version.
+* Screens and shortcodes add their CSS and JavaScript through WordPress's script and style queue instead of printing them in the page.
+* Font previews in Pages > Brand and Setup load from Google Fonts only after you click Show font previews. Lexend is bundled.
+* The registration form links a dancer to an earlier record only when the email given is already on file for that dancer.
+* Header colours, sizes and shadows are checked by type when saved. The footer's sign-up embed code is filtered to form fields, iframes and scripts that load from an https address.
+* The WordPress dashboard no longer changes to one column; your saved layout is kept.
+* Removed the SQL reference files from the plugin's assets folder.
+* Settings, Registrations, Classes, Contact Messages, Payments and the Dashboard check the user's permission on the screen itself, as well as in the menu.
+* The page-title filter for the payment return page is added only on that page.
+* Fixed: the Registration Received and Confirmed emails list the classes again, and a sentence asking families to call is left out when no studio phone number is set.
+
+= 2.4.0 =
+* New: Settings > Analytics. Add your Google Analytics 4 Measurement ID (and, if you advertise on Facebook or Instagram, your Meta Pixel ID) and Studio Sentry adds the tags to every page. With the cookie notice on they load only after a visitor chooses Allow. Visits from your logged-in staff are not counted unless you untick that. IDs entered before in the Cookie Policy document are moved here.
+* New: the registration form asks for Parent / Guardian 2's email address (optional; Studio Sentry Pro can switch it off or make it required). Emails to the family go to both parents.
+* After paying on Stripe, families see a receipt page (what they paid for, what happens next, the studio's contact details) instead of a new registration form, with a Register another student button. Its title reads Thank you, or Payment not finished.
+* The home page's Classes and Events sections no longer leave half the section empty when no photo is set.
+* Buttons, labels and borders that were a fixed purple now use your site's main colour (Pages > Brand, or the theme's).
+* A footer with its own text colour keeps it on the Studio Sentry theme.
+* Activation and updates no longer run dozens of database changes that changed nothing on MariaDB and MySQL 5.7.
+
+= 2.3.3 =
+* The plugin's web page (Plugin URI) is the Studio Sentry page at studiosentry.com; the author's page (Author URI) stays dotcomtek.com.
+
+= 2.3.2 =
+* Output is escaped where it is printed throughout the admin screens, the homepage sections and the header (no change to what you see).
+* The "Welcome to Studio Sentry!" notice has a "Not now" link that hides it for you; it still goes away once setup is done.
+* Site Health's checks of your own site follow WordPress's setting for checking the site's own certificate (https_local_ssl_verify).
+
+= 2.3.1 =
+* The Studio Sentry theme is recognised in its new folder, studio-sentry (the theme from WordPress.org, 2.0.0 and later), as well as the old one: the setup wizard no longer warns that the header needs the Studio Sentry theme, and the bundled fonts are not requested from Google Fonts again.
+* The setup wizard's note about the header now says to install the free Studio Sentry theme from Appearance > Themes > Add New Theme.
+* Fixed: reactivating or updating Studio Sentry no longer logs database errors ("Multiple primary key defined" and an SQL syntax error for each foreign key). The tables are now described the way WordPress's table updater expects. New sites are made without foreign keys; sites that have them keep them.
+* Fixed: merging two student records kept the duplicate's registrations attached to a contact that the merge then deleted, so they disappeared (and on sites with foreign keys were deleted). They now move to the surviving student's contact, with the duplicate's saved answers.
+
+= 2.3.0 =
+* The registration form has two new sections for questions a studio adds: "Health and Safety" on the first step and "Permissions" on the second.
+* Registration screens show extra answers by name rather than code, and keep health answers in their own "Health Information" box.
+* The privacy note above the Health and Safety questions can be set by an add-on (settings key health_note).
+* For developers: form questions can depend on the student's age (age_under, age_at_least) and can carry short roster badges (Sentry_Fields::badges()); Sentry_Fields::display_value() formats an answer for staff.
+* For developers: instructors have an `extra` column and the hooks sentry_instructor_display_name, sentry_instructor_card_extra, sentry_instructor_form_rows and sentry_instructor_saved; Settings has sentry_settings_waiver_after under the waiver box; the setup wizard has sentry_setup_after_type, sentry_setup_args and sentry_setup_after_run.
+
+= 2.2.0 =
+* Pre-registration and the wait list (Studio Sentry Pro) ask for the emergency contact too, so families do not need to add it when they register.
+* Class listings treat an oldest age of 0 as a real limit, and the registration form shows classes with no upper age as "Ages 18+".
+* Classes can have a style and a level, and the class list, schedule and registration form can show a style's colour, level and a "What is this?" definition. Studio Sentry Pro's style library supplies them.
+
+= 2.1.0 =
+* The registration form now asks for an emergency contact (name, phone and relationship) on every registration. It shows on the registration and student screens in Studio Sentry.
+* Adults can register themselves: the form starts by asking "Who are you registering?" (my child, or myself if 18 or older). Adults skip the school and parent questions. Turn it off in Settings > Studio Settings > Registration Form.
+* The server now checks every registration itself: required answers, email and phone formats, the student's age (worked out from the birth date) and each class's age range, with a clear message naming the class.
+* Class ages can be set from 0 to 99, so classes for babies and adults can be listed.
+* The form uses your studio type's words (for example "Dancer" or "Student") and no longer shows dance-only wording to other studios.
+* For developers: a registry of the form's questions (Sentry_Fields) with the sentry_registration_fields, sentry_field_packs and sentry_registration_field_overrides filters, and a new table for answers that have no column of their own.
+
+= 2.0.1 =
+* Administrators without Studio Sentry Pro see an invitation to try Pro free for 7 days: a card on the Studio Sentry dashboard ("Not now" hides it for 90 days), a link in the dashboard widget and on the Plugins screen. Nothing in the free plugin is locked or changed.
+
+= 2.0.0 =
+* Studio Sentry is now free; Studio Sentry Pro is a separate add-on.
+* Payments through Studio Sentry work on the free plan too, after you accept the Studio Sentry Pay terms (fee: 1% of each online payment; 0.5%, at most $2 on a bank payment, with Pro).
+* The "Powered by Studio Sentry" footer line is off unless you switch it on in Pages > Footer.
+* Libre Franklin, the header's default font, is bundled: a site that keeps the default fonts makes no request to Google Fonts.
+* The setup wizard uses pictures drawn for the plugin instead of stock photos.

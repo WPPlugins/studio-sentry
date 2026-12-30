@@ -1,0 +1,30 @@
+/* Studio Sentry › Pages (1.9.0) */
+.sentry-pages-bar { padding: 14px 20px 0 0; display: flow-root; }   /* own layout box: the tab strip clearfix must not clear the admin menu */
+.sentry-pages-title { font-size: 23px; font-weight: 400; margin: 0 0 10px; padding: 0; line-height: 1.3; }
+.sentry-pages-tabs { margin: 0 0 6px; }
+.sentry-pages-tabs .nav-tab { font-size: 14px; }
+.sentry-pg-top { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; margin-top: 12px; }
+@media (max-width: 1100px) { .sentry-pg-top { grid-template-columns: 1fr; } }
+.sentry-pg-card { background: #fff; border: 1px solid #e2e4e7; border-radius: 8px; padding: 16px 20px; margin: 0 0 16px; }
+.sentry-pg-card h2 { margin: 0 0 12px; font-size: 16px; }
+.sentry-pg-site ul { margin: 0; }
+.sentry-pg-site li { margin: 0 0 8px; line-height: 1.5; }
+.sentry-pg-ok { color: #2D8B4E; font-weight: 700; margin-right: 4px; }
+.sentry-pg-no { color: #999; margin-right: 4px; }
+.sentry-pg-since { color: #777; font-size: 12px; margin-left: 4px; }
+.sentry-pg-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 700px) { .sentry-pg-choices { grid-template-columns: 1fr; } }
+.sentry-pg-choice { display: flex; flex-direction: column; gap: 6px; border: 1px solid #e2e4e7; border-radius: 8px; padding: 14px; text-decoration: none; color: inherit; background: #fafafa; }
+a.sentry-pg-choice:hover, a.sentry-pg-choice:focus { border-color: #7C3AED; background: #fff; }
+.sentry-pg-choice .dashicons { font-size: 28px; width: 28px; height: 28px; color: #7C3AED; }
+.sentry-pg-choice small { color: #666; line-height: 1.45; flex: 1; }
+.sentry-pg-choice input[type=text] { width: 100%; }
+.sentry-pg-choice .button { align-self: flex-start; }
+.sentry-pg-count { background: #f0f0f1; border-radius: 10px; padding: 1px 8px; font-size: 12px; font-weight: 400; margin-left: 4px; }
+.sentry-pg-filter input { width: 260px; }
+.sentry-pg-table td { vertical-align: top; }
+.sentry-pg-table code { font-size: 11px; background: none; padding: 0; color: #777; }
+.sentry-pg-tag { background: #7C3AED; color: #fff; border-radius: 3px; font-size: 10px; padding: 1px 6px; text-transform: uppercase; letter-spacing: .05em; }
+.sentry-pg-act { white-space: nowrap; }
+.sentry-pg-layout { margin-top: 4px; }
+.sentry-pg-layout select { max-width: 220px; font-size: 12px; min-height: 26px; }

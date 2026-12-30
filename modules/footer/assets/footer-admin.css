@@ -1,0 +1,30 @@
+/* Studio Sentry › Pages › Footer (1.9.0) */
+.sentry-ft-admin { max-width: 1000px; }
+.sentry-ft-card { background: #fff; border: 1px solid #e2e4e7; border-radius: 8px; padding: 16px 20px; margin: 0 0 16px; }
+.sentry-ft-card h2 { margin: 0 0 12px; font-size: 16px; }
+.sentry-ft-row { display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: center; margin: 0 0 12px; }
+.sentry-ft-row > label { font-weight: 600; color: #444; }
+.sentry-ft-row input[type=text], .sentry-ft-row textarea, .sentry-ft-row select { max-width: 520px; width: 100%; }
+.sentry-ft-row select#sentry-ft-columns { width: auto; }
+.sentry-ft-card > .sentry-ft-row:has(#sentry-ft-columns) { grid-template-columns: 170px auto 1fr; }
+.sentry-ft-check { display: block; margin: 6px 0; }
+.sentry-ft-check em, .sentry-ft-radio em, .sentry-ft-from em { color: #666; }
+.sentry-ft-radio { display: inline-block; margin: 0 16px 4px 0; }
+.sentry-ft-sub { margin: 2px 0 8px 26px; line-height: 2.2; }
+.sentry-ft-help, .sentry-ft-help-inline { display: block; font-size: 12px; color: #666; line-height: 1.55; margin: 4px 0 0; }
+.sentry-ft-help-inline { display: inline; margin-left: 8px; }
+.sentry-ft-from { margin: 4px 0 8px; }
+.sentry-ft-col-head { cursor: move; margin: -16px -20px 14px; padding: 10px 20px; background: #f6f7f7; border-bottom: 1px solid #e2e4e7; border-radius: 8px 8px 0 0; }
+.sentry-ft-col-head .dashicons { color: #999; vertical-align: -4px; }
+.sentry-ft-col.ui-sortable-helper { box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.sentry-ft-logo-prev img { max-height: 70px; max-width: 260px; border: 1px solid #ddd; border-radius: 4px; padding: 4px; background: #f9f9f9; display: block; margin-bottom: 6px; }
+.sentry-ft-logo-dims { display: block; font-size: 12px; color: #555; margin: 0 0 6px; }
+.sentry-ft-links { border-collapse: collapse; width: 100%; max-width: 820px; margin: 0 0 8px; }
+.sentry-ft-links th { text-align: left; font-size: 12px; font-weight: 600; color: #555; padding: 4px 6px; }
+.sentry-ft-links td { padding: 3px 6px; }
+.sentry-ft-links td input[type=text] { width: 100%; }
+.sentry-ft-grip { cursor: move; color: #999; width: 20px; }
+.sentry-ft-del { color: #b32d2e; font-size: 20px; line-height: 1; text-decoration: none; }
+.sentry-ft-actions { display: flex; gap: 10px; align-items: center; }
+.sentry-ft-reset { margin-left: auto !important; }
+@media (max-width: 782px) { .sentry-ft-row { grid-template-columns: 1fr; } }
